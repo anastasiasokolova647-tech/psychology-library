@@ -10,7 +10,7 @@ assert len(now)>=408 and m['total_count']==382 and len(old)==m['baseline_count']
 assert now[:380]==old and len({d['id'] for d in now})==len(now)
 assert {d['topicid']:d['topic'] for d in now}=={d['topicid']:d['topic'] for d in old}
 strip=lambda s:re.sub(r'const docs=.*?;\nconst topics=','const docs=DATA;\nconst topics=',s.replace('?v=20261127','').replace('?v=20261128-issue1',''),flags=re.S)
-assert strip(page.replace('415 матеріалів:', '408 матеріалів:').replace('04–07, 21 та 25–28.11.2026.', '04–07 та 21.11.2026.').replace('client-requests.js?v=20261129', 'client-requests-382.js').replace('?v=20261129',''))==strip(base('index.html')).replace('380 матеріалів:','408 матеріалів:').replace('client-requests-380.js','client-requests-382.js')
+assert strip(page.replace('415 матеріалів:', '408 матеріалів:').replace('04–07, 21 та 25–28.11.2026.', '04–07 та 21.11.2026.').replace('client-requests.js?v=20261129', 'client-requests-382.js').replace('?v=20261129-source-review',''))==strip(base('index.html')).replace('380 матеріалів:','408 матеріалів:').replace('client-requests-380.js','client-requests-382.js')
 class Text(HTMLParser):
  def __init__(self):super().__init__();self.parts=[];self.links=[]
  def handle_data(self,s):self.parts.append(s)

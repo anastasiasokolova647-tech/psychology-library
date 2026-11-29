@@ -22,7 +22,7 @@ assert {d['topicid']:d['topic'] for d in docs}=={d['topicid']:d['topic'] for d i
 # Outside embedded data, only header count/date and versioned metadata may change.
 strip=lambda s: re.sub(r'const docs=.*?;\nconst topics=', 'const docs=DATA;\nconst topics=',s.replace('?v=20261127','').replace('?v=20261128-issue1',''),flags=re.S)
 expected=strip(baseline('index.html')).replace('376 матеріалів:','408 матеріалів:').replace('04–07.11.2026.','04–07 та 21.11.2026.').replace('client-requests-376.js','client-requests-382.js')
-assert strip(page.replace('415 матеріалів:', '408 матеріалів:').replace('04–07, 21 та 25–28.11.2026.', '04–07 та 21.11.2026.').replace('client-requests.js?v=20261129', 'client-requests-382.js').replace('?v=20261129',''))==expected, 'Unrelated app or design change'
+assert strip(page.replace('415 матеріалів:', '408 матеріалів:').replace('04–07, 21 та 25–28.11.2026.', '04–07 та 21.11.2026.').replace('client-requests.js?v=20261129', 'client-requests-382.js').replace('?v=20261129-source-review',''))==expected, 'Unrelated app or design change'
 source=str(root/'psychological-rehabilitation.md')
 assert Path(source).read_text().startswith(baseline(source)), 'Original lecture rewritten'
 class Text(HTMLParser):
