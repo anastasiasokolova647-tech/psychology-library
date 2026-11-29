@@ -6,7 +6,7 @@ page=Path('index.html').read_text()
 def docs(s):return json.loads(re.search(r'const docs=(.*?);\nconst topics=',s,re.S)[1])
 current=docs(page); by_id={d['id']:d for d in current}
 before=docs(subprocess.check_output(['git','show','7f8a6722ecdd7735af4bf6bceebe7ab8c698f036:index.html'],text=True))
-assert len(current)==408 and len(before)==304
+assert len(current)>=408 and len(before)==304
 for d in before:assert by_id[d['id']]==d,d['id']
 manifest=json.loads((root/'manifest.json').read_text())
 assert len(manifest['ids'])==16

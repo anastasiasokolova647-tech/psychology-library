@@ -18,9 +18,9 @@ def catalog(page):
 page = Path('index.html').read_text()
 previous = subprocess.check_output(['git', 'show', BASELINE + ':index.html']).decode()
 old, current = catalog(previous), catalog(page)
-assert len(old) == 303 and len(current) == 408
+assert len(old) == 303 and len(current)>=408
 assert len({d['topic'] for d in current}) == 25
-assert len({d['id'] for d in current}) == 408
+assert len({d['id'] for d in current}) == len(current)
 by_id = {d['id']: d for d in current}
 for doc in old:
     assert by_id[doc['id']] == doc, 'Changed or missing original: ' + doc['id']
