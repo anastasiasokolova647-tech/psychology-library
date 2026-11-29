@@ -7,7 +7,9 @@ for(const state of key.states){const a=Object.fromEntries(key.states.map(s=>[s,1
 const base=p=>cp.execFileSync('git',['show','94b6705:'+p],{encoding:'utf8',maxBuffer:8000000}),read=p=>fs.readFileSync(p,'utf8');const parse=s=>JSON.parse(s.match(/const docs=(.*?);\nconst topics=/s)[1]);const old=parse(base('index.html')),docs=parse(read('index.html'));assert.deepStrictEqual(docs.slice(0,407),old);assert.equal(docs.length,408);
 const hw='study/homework/Домашнє завдання — Баланс Емоційних Світів.md';assert.deepStrictEqual(read(hw).match(/^\| \d+ \|.*$/gm),base(hw).match(/^\| \d+ \|.*$/gm));
 for(const p of cp.execFileSync('git',['-c','core.quotePath=false','ls-tree','-r','--name-only','94b6705','study/notes'],{encoding:'utf8'}).trim().split('\n'))assert.equal(read(p),base(p));
-assert.equal(read(dir+'README.md'),base(dir+'README.md'));
+assert(read(dir+'README.md').startsWith(base(dir+'README.md')), 'Original method must remain intact');
+assert(read(dir+'README.md').includes('не можна оцінювати чесність'));
+assert(read(dir+'README.md').includes('не вимірює години')); 
 const ctx=vm.createContext({});vm.runInContext(read('editorial.js')+';this.ed=editorialRecords;'+read('client-requests.js')+';this.meta=clientRequests;'+read('search.js')+';this.score=requestSearchScore;',ctx);
 const d=docs.find(d=>d.id==='balance-emotional-worlds');for(const q of ['Баланс Емоційних Світів','Не розумію свої емоції','Емоційне виснаження','Самотність','Тривога'])assert(ctx.score(d,q,ctx.meta[d.id])>0,q);
 const html=ctx.ed['nov26-note-1'].content;assert(html.includes('Таблиці Шульте')&&html.includes('Перша і друга сигнальні системи'));
