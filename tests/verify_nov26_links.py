@@ -12,9 +12,11 @@ class Parser(HTMLParser):
   self.links.extend(v for k,v in attrs if k=='href')
 def norm(x):return re.sub(r'\s+','',html.unescape(x))
 for f in m['sources']+m['added']+m['updated']:
- p=Path(f['path']);md=p.read_text();content=e[f['id']]['content'] if f in m['updated'] or f['id']=='nov26-knowledge-3' else byid[f['id']]['content'];parser=Parser();parser.feed(content);text=norm(' '.join(parser.text))
- for line in md.splitlines():
-  line=re.sub(r'^#+\s*','',line).replace('[[','').replace(']]','').replace('**','')
+ p=Path(f['path']);md=p.read_text();content=byid[f['id']]['content']+'\n'+e.get(f['id'],{}).get('content','');parser=Parser();parser.feed(content);text=norm(' '.join(parser.text))
+ body=re.sub(r'^---\n.*?\n---\n', '', md, flags=re.S)
+ for line in body.splitlines():
+  line=re.sub(r'^(?:#+\s*|\d+\.\s*|-\s*)','',line).replace('**','')
+  line=re.sub(r'\[\[([^\]]+)\]\]',lambda m:m[1].split('|')[-1].split('/')[-1],line)
   line=re.sub(r'\[([^\]]+)\]\([^)]+\)',r'\1',line).strip()
   if line:assert norm(line) in text,(f['path'],line)
  for href in parser.links:

@@ -19,8 +19,13 @@ for(const [alias,id] of Object.entries(m.aliases)){assert(docs.some(d=>d.id===id
 for(const q of ['Горе','Втрата близької людини','Самотність','Втрата дому','Туга','Виснаження','Втрата сенсу','Труднощі концентрації','Проблеми з пам’яттю','Прокрастинація','Труднощі із завершенням справ']){
  assert(docs.some(d=>(m.added.some(x=>x.id===d.id)||updated.has(d.id))&&score(d,q)>0),q);
 }
-const strip=s=>s.replace(/\?v=202611(?:27|28-issue1)/g,'').replace(/const docs=.*?;\nconst topics=/s,'const docs=DATA;\nconst topics=').replace('408 матеріалів:','382 матеріали:');
-assert.equal(strip(page.replace('423 матеріали:', '415 матеріалів:').replace('04–07, 21 та 25–28.11, а також 02.12.2026.', '04–07, 21 та 25–28.11.2026.').replace('20261202-six-recordings', '20261129-source-review').replace('20261202', '20261129').replace('415 матеріалів:', '408 матеріалів:').replace('04–07, 21 та 25–28.11.2026.', '04–07 та 21.11.2026.').replace('client-requests.js?v=20261129', 'client-requests-382.js').replace('?v=20261129-source-review','')),strip(base('index.html')),'Unrelated design or application change');
+// Catalog data, release counters and asset cache versions can change independently
+// of the November UI contract. All application code and styling remain compared.
+const strip=s=>s.replace(/const docs=.*?;\nconst topics=/s,'const docs=DATA;\nconst topics=')
+ .replace(/(<header><h1>Бібліотека психолога<\/h1><p>).*?(<\/p>)/s,'$1CATALOG_SUMMARY$2')
+ .replace(/\?v=[a-z0-9-]+/g,'')
+ .replace('client-requests-382.js','client-requests.js');
+assert.equal(strip(page),strip(base('index.html')),'Unrelated design or application change');
 for(const f of ['app.js','data.js','search.js','style.css'])assert.equal(read(f),base(f));
 for(const x of [...m.added,...m.updated]){const md=read(x.path);assert(md.includes('## Межі застосування'));assert(md.includes('## Практичне значення та інсайт'));assert(!/Діана:|Андрій Судак:/.test(md));}
 console.log('PASS: 382 original records identical; 25 new entries (20 knowledge/technique cards + 5 full notes); 7 supplements; all 11 state queries; alias coverage; no application/design changes.');

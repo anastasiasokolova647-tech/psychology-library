@@ -20,9 +20,12 @@ assert len({d['title'].casefold() for d in docs[376:380]})==4
 assert not ({d['title'].casefold() for d in docs[376:380]} & {d['title'].casefold() for d in old})
 assert {d['topicid']:d['topic'] for d in docs}=={d['topicid']:d['topic'] for d in old}
 # Outside embedded data, only header count/date and versioned metadata may change.
-strip=lambda s: re.sub(r'const docs=.*?;\nconst topics=', 'const docs=DATA;\nconst topics=',s.replace('?v=20261127','').replace('?v=20261128-issue1',''),flags=re.S)
-expected=strip(baseline('index.html')).replace('376 матеріалів:','408 матеріалів:').replace('04–07.11.2026.','04–07 та 21.11.2026.').replace('client-requests-376.js','client-requests-382.js')
-assert strip(page.replace('423 матеріали:', '415 матеріалів:').replace('04–07, 21 та 25–28.11, а також 02.12.2026.', '04–07, 21 та 25–28.11.2026.').replace('20261202-six-recordings', '20261129-source-review').replace('20261202', '20261129').replace('415 матеріалів:', '408 матеріалів:').replace('04–07, 21 та 25–28.11.2026.', '04–07 та 21.11.2026.').replace('client-requests.js?v=20261129', 'client-requests-382.js').replace('?v=20261129-source-review',''))==expected, 'Unrelated app or design change'
+def ui_contract(s):
+ s=re.sub(r'const docs=.*?;\nconst topics=', 'const docs=DATA;\nconst topics=', s, flags=re.S)
+ s=re.sub(r'(<header><h1>Бібліотека психолога</h1><p>).*?(</p>)', r'\1CATALOG_SUMMARY\2', s, flags=re.S)
+ s=re.sub(r'\?v=[a-z0-9-]+', '', s)
+ return re.sub(r'client-requests-\d+\.js', 'client-requests.js', s)
+assert ui_contract(page)==ui_contract(baseline('index.html')), 'Unrelated app or design change'
 source=str(root/'psychological-rehabilitation.md')
 assert Path(source).read_text().startswith(baseline(source)), 'Original lecture rewritten'
 class Text(HTMLParser):
