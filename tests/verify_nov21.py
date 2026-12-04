@@ -21,6 +21,9 @@ assert not ({d['title'].casefold() for d in docs[376:380]} & {d['title'].casefol
 assert {d['topicid']:d['topic'] for d in docs}=={d['topicid']:d['topic'] for d in old}
 # Outside embedded data, only header count/date and versioned metadata may change.
 def ui_contract(s):
+ s=s.replace('<script src="./issue1-sources.js"></script>', '')
+ s=s.replace("+' '+(issue1Sources.get(d.id)?.search||'')", '')
+ s=re.sub(r'^ const sourceSupplement=issue1Sources\.get\(d\.id\);\n.*?^ }\n', '', s, flags=re.S|re.M)
  s=re.sub(r'const docs=.*?;\nconst topics=', 'const docs=DATA;\nconst topics=', s, flags=re.S)
  s=re.sub(r'(<header><h1>Бібліотека психолога</h1><p>).*?(</p>)', r'\1CATALOG_SUMMARY\2', s, flags=re.S)
  s=re.sub(r'\?v=[a-z0-9-]+', '', s)

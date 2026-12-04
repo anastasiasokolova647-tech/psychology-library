@@ -95,7 +95,7 @@ function resolve(target){
 }
 for(const entry of [...manifest.added,...manifest.updated])for(const [,target] of read(entry.path).matchAll(/\[\[([^\]]+)\]\]/g))resolve(target);
 for(const candidate of manifest.candidate_mapping)resolve(candidate.candidate);
-const sw=read('sw.js');assert(sw.includes('psychology-library-v24-dec03-429'));
+const sw=read('sw.js');assert(/psychology-library-v\d+-[a-z0-9]+-429/.test(sw));
 for(const [,asset] of sw.matchAll(/["'](\.\/[^"']+)["']/g))if(asset!=='./')assert(fs.existsSync(asset.split('?')[0]),asset);
 for(const entry of [...manifest.added,...manifest.updated])assert(sw.includes('./'+entry.path));
 assert(page.includes('429 матеріалів:'));assert.equal(read('search.js'),baseline('search.js'));

@@ -23,6 +23,9 @@ for(const q of ['Горе','Втрата близької людини','Сам�
 // of the November UI contract. All application code and styling remain compared.
 const strip=s=>s.replace(/const docs=.*?;\nconst topics=/s,'const docs=DATA;\nconst topics=')
  .replace(/(<header><h1>Бібліотека психолога<\/h1><p>).*?(<\/p>)/s,'$1CATALOG_SUMMARY$2')
+ .replace('<script src="./issue1-sources.js"></script>','')
+ .replace("+' '+(issue1Sources.get(d.id)?.search||'')",'')
+ .replace(/^ const sourceSupplement=issue1Sources\.get\(d\.id\);\n.*?^ }\n/ms,'')
  .replace(/\?v=[a-z0-9-]+/g,'')
  .replace('client-requests-382.js','client-requests.js');
 assert.equal(strip(page),strip(base('index.html')),'Unrelated design or application change');

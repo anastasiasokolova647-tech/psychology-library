@@ -10,6 +10,9 @@ assert len(now)>=408 and m['total_count']==382 and len(old)==m['baseline_count']
 assert now[:380]==old and len({d['id'] for d in now})==len(now)
 assert {d['topicid']:d['topic'] for d in now}=={d['topicid']:d['topic'] for d in old}
 def ui_contract(s):
+ s=s.replace('<script src="./issue1-sources.js"></script>', '')
+ s=s.replace("+' '+(issue1Sources.get(d.id)?.search||'')", '')
+ s=re.sub(r'^ const sourceSupplement=issue1Sources\.get\(d\.id\);\n.*?^ }\n', '', s, flags=re.S|re.M)
  s=re.sub(r'const docs=.*?;\nconst topics=', 'const docs=DATA;\nconst topics=', s, flags=re.S)
  s=re.sub(r'(<header><h1>Бібліотека психолога</h1><p>).*?(</p>)', r'\1CATALOG_SUMMARY\2', s, flags=re.S)
  s=re.sub(r'\?v=[a-z0-9-]+', '', s)
