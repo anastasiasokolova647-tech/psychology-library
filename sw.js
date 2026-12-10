@@ -1,6 +1,12 @@
-const CACHE = 'psychology-library-v25-dec04-429';
+const CACHE = 'psychology-library-v26-dec10-433';
 const BASE = new URL('./', self.location.href);
 const ASSETS = [
+  "./materials/lectures/2026-12-05-09/sources.md",
+  "./materials/lectures/2026-12-05-09/dec05-derealization.md",
+  "./materials/lectures/2026-12-05-09/dec09-act.md",
+  "./materials/lectures/2026-12-05-09/dec09-dbr.md",
+  "./materials/lectures/2026-12-05-09/dec09-stb.md",
+
   "./materials/lectures/2026-12-03/notes.md",
   "./materials/lectures/2026-12-03/README.md",
   "./materials/lectures/2026-12-03/integration-report.md",

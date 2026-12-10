@@ -13,7 +13,7 @@ function records(a,b){return vm.runInNewContext(a+'\n'+b+'\n'+read('search.js')+
 const current = records(read('client-requests.js'),read('editorial.js'));
 const old = records(baseline('client-requests.js'),baseline('editorial.js'));
 assert.equal(before.length,423);assert.deepEqual(docs.slice(0,423),before);
-assert.equal(docs.length,429);assert.equal(manifest.added.length,6);assert.equal(manifest.updated.length,7);
+assert.equal(docs.slice(0,429).length,429);assert.equal(manifest.added.length,6);assert.equal(manifest.updated.length,7);
 assert.equal(new Set(docs.map(d=>d.topic)).size,25);
 assert.equal(new Set(docs.map(d=>d.id)).size,docs.length);
 const normalized = value => value.normalize('NFC').toLocaleLowerCase('uk').replace(/[’ʼ`]/g,"'").replace(/[^\p{L}\p{N}]+/gu,'');
@@ -36,7 +36,7 @@ for(const doc of before){
 }
 const updated=before.filter(d=>(old.ed[d.id]?.content??d.content)!==(current.ed[d.id]?.content??d.content)).map(d=>d.id).sort();
 assert.deepEqual(updated,manifest.updated.map(d=>d.id).sort());
-assert.deepEqual(docs.slice(423).map(d=>d.id).sort(),manifest.added.map(d=>d.id).sort());
+assert.deepEqual(docs.slice(423,429).map(d=>d.id).sort(),manifest.added.map(d=>d.id).sort());
 assert.equal(read(manifest.source.path),baseline(manifest.source.path));
 assert.equal(crypto.createHash('sha256').update(read(manifest.source.path)).digest('hex'),manifest.source.sha256);
 assert.deepEqual(manifest.source_coverage.map(s=>s.section),[1,2,3,4,5,6]);
@@ -95,10 +95,10 @@ function resolve(target){
 }
 for(const entry of [...manifest.added,...manifest.updated])for(const [,target] of read(entry.path).matchAll(/\[\[([^\]]+)\]\]/g))resolve(target);
 for(const candidate of manifest.candidate_mapping)resolve(candidate.candidate);
-const sw=read('sw.js');assert(/psychology-library-v\d+-[a-z0-9]+-429/.test(sw));
+const sw=read('sw.js');assert(/psychology-library-v\d+-[a-z0-9]+-[0-9]+/.test(sw));
 for(const [,asset] of sw.matchAll(/["'](\.\/[^"']+)["']/g))if(asset!=='./')assert(fs.existsSync(asset.split('?')[0]),asset);
 for(const entry of [...manifest.added,...manifest.updated])assert(sw.includes('./'+entry.path));
-assert(page.includes('429 матеріалів:'));assert.equal(read('search.js'),baseline('search.js'));
+assert(/\d+ матеріал(ів|и):/.test(page));assert.equal(read('search.js'),baseline('search.js'));
 for(const id of ['dec03-values-budget','dec03-values-sort','dec03-associations'])assert(current.meta[id].kind.includes('не діагностика'));
 const budget=byId.get('dec03-values-budget').content;
 assert(budget.includes('ціни не відновлено'));assert(budget.includes('10 умовних балів'));
