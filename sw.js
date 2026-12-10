@@ -1,4 +1,4 @@
-const CACHE = 'psychology-library-v27-dec10-434';
+const CACHE = 'psychology-library-v28-dec10-434';
 const BASE = new URL('./', self.location.href);
 const ASSETS = [
   "./materials/lectures/2026-12-05-09/dec09-rtm.md",
