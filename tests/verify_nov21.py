@@ -21,6 +21,9 @@ assert not ({d['title'].casefold() for d in docs[376:380]} & {d['title'].casefol
 assert {d['topicid']:d['topic'] for d in docs}=={d['topicid']:d['topic'] for d in old}
 # Outside embedded data, only header count/date and versioned metadata may change.
 def ui_contract(s):
+ # Search-result labels are exercised independently in verify_requests.cjs.
+ s=re.sub(r'^function noteCard\([^\n]*$', 'function noteCard(SEARCH_RESULT)', s, flags=re.M)
+ s=s.replace('grid.append(noteCard(d,q))', 'grid.append(noteCard(d))')
  s=s.replace('<script src="./issue1-sources.js"></script>', '')
  s=s.replace("+' '+(issue1Sources.get(d.id)?.search||'')", '')
  s=re.sub(r'^ const sourceSupplement=issue1Sources\.get\(d\.id\);\n.*?^ }\n', '', s, flags=re.S|re.M)

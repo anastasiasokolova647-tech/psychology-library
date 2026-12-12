@@ -2,7 +2,7 @@ const fs=require('fs'),vm=require('vm'),assert=require('assert');
 const html=fs.readFileSync('index.html','utf8');
 const docs=JSON.parse(html.match(/const docs=(.*?);\nconst topics=/s)[1]);
 const ctx=vm.createContext({});
-vm.runInContext(fs.readFileSync('client-requests.js','utf8')+'\n'+fs.readFileSync('search.js','utf8')+'\nthis.meta=clientRequests;this.score=requestSearchScore;',ctx);
+vm.runInContext(fs.readFileSync('client-requests.js','utf8')+'\n'+fs.readFileSync('search.js','utf8')+'\nthis.meta=clientRequests;this.score=requestSearchScore;this.matching=matchingRequestPhrase;',ctx);
 assert.equal(Object.keys(ctx.meta).length,docs.length);
 for(const d of docs){const m=ctx.meta[d.id];assert(m&&m.requests.length&&m.purpose&&m.kind,d.id);for(const q of m.requests){assert(q.trim().length>0);assert.equal(ctx.score(d,q,m),1000,d.id+q)}}
 const cases=[['не можу сказати ні','n24-0'],['Мене ранять чужі слова','lake-and-litter'],['постійно прокручую розмову','lake-and-litter'],['Немає сил','n11-18'],['просто хочу поплакати','n4-23'],['Людина зникла безвісти','n1-2'],['накручую себе','n5-4'],['боюся відмовляти людям','n24-0'],['Мене не чують','n8-2']];
@@ -58,3 +58,14 @@ assert.equal(ctx.score(docs[0],'космічна піца',ctx.meta[docs[0].id])
 for(const d of docs.filter(d=>[3,20].includes(d.topicid)))assert.equal(ctx.meta[d.id].kind,'Критичний навчальний матеріал');
 assert.equal(ctx.score(docs.find(d=>d.id==='n24-0'),'  НЕ МОЖУ СКАЗАТИ НІ!!! ',ctx.meta['n24-0']),1000);
 console.log('PASS: all request entries, every curated phrase retrievable; 49 natural queries ranked first; 6 lake keywords; critical labels; normalization and no-result case.');
+
+const sensory=docs.find(d=>d.id==='n5-9');
+for(const q of ['мене висн','шум висн','сенсорні потр']) {
+  assert(ctx.score(sensory,q,ctx.meta[sensory.id])>0,q);
+}
+assert.equal(ctx.matching(ctx.meta[sensory.id],'мене висн'),'Мене виснажує шум');
+assert.equal(ctx.matching(ctx.meta[sensory.id],'сенсорні потр'),'Я хочу зрозуміти свої сенсорні потреби');
+assert.equal(ctx.matching(ctx.meta[sensory.id],'космічна піца'),undefined);
+
+assert.match(html,/matchingRequestPhrase\(m,query\)/);
+assert.match(html,/grid\.append\(noteCard\(d,q\)\)/);

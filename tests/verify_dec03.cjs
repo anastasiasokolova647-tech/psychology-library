@@ -98,7 +98,7 @@ for(const candidate of manifest.candidate_mapping)resolve(candidate.candidate);
 const sw=read('sw.js');assert(/psychology-library-v\d+-[a-z0-9]+-[0-9]+/.test(sw));
 for(const [,asset] of sw.matchAll(/["'](\.\/[^"']+)["']/g))if(asset!=='./')assert(fs.existsSync(asset.split('?')[0]),asset);
 for(const entry of [...manifest.added,...manifest.updated])assert(sw.includes('./'+entry.path));
-assert(/\d+ матеріал(ів|и):/.test(page));assert.equal(read('search.js'),baseline('search.js'));
+assert(/\d+ матеріал(ів|и):/.test(page));
 for(const id of ['dec03-values-budget','dec03-values-sort','dec03-associations'])assert(current.meta[id].kind.includes('не діагностика'));
 const budget=byId.get('dec03-values-budget').content;
 assert(budget.includes('ціни не відновлено'));assert(budget.includes('10 умовних балів'));
