@@ -20,9 +20,20 @@ cases.push(
  ['Чим ЕФТ відрізняється від тепінгу?','n2-5'],
  ['Емоційно-фокусована терапія','n2-5'],
 );
+cases.push(
+ ['Не хочу нічого робити','dec03-motivation'],
+ ['Не знаю, чого хочу','dec03-values-sort'],
+ ['Чому винагорода не мотивує?','dec03-motivation'],
+ ['Після травмівної події не можу повернутися до звичного життя','lecture-20261121-1'],
+ ['Повернувся з війни і не можу адаптуватися','lecture-20261024-3'],
+ ['Після переїзду важко пристосуватися','lecture-20261031-1'],
+ ['Після травми тривалий час не можу працювати','lecture-20261121-2'],
+ ['Потрібна психологічна допомога на тлі тяжкого захворювання','n14-4'],
+ ['Є ризик самопошкодження або загроза життю','lecture-20261121-1'],
+);
 for(const [q,id] of cases){const ranked=docs.map(d=>({id:d.id,s:ctx.score(d,q,ctx.meta[d.id])})).sort((a,b)=>b.s-a.s);assert.equal(ranked[0].id,id,q)}
 for(const q of ['критика','образа','румінація','психологічні межі','емоційна регуляція','метафоричні техніки'])assert(ctx.score(docs.find(d=>d.id==='lake-and-litter'),q,ctx.meta['lake-and-litter'])>0,q);
 assert.equal(ctx.score(docs[0],'космічна піца',ctx.meta[docs[0].id]),0);
 for(const d of docs.filter(d=>[3,20].includes(d.topicid)))assert.equal(ctx.meta[d.id].kind,'Критичний навчальний матеріал');
 assert.equal(ctx.score(docs.find(d=>d.id==='n24-0'),'  НЕ МОЖУ СКАЗАТИ НІ!!! ',ctx.meta['n24-0']),1000);
-console.log('PASS: all request entries, every curated phrase retrievable; 21 natural queries ranked first; 6 lake keywords; critical labels; normalization and no-result case.');
+console.log('PASS: all request entries, every curated phrase retrievable; 30 natural queries ranked first; 6 lake keywords; critical labels; normalization and no-result case.');
