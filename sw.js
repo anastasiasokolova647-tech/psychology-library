@@ -1,6 +1,9 @@
-const CACHE = 'psychology-library-v32-search-434';
+const CACHE = 'psychology-library-v33-adhd-437';
 const BASE = new URL('./', self.location.href);
 const ASSETS = [
+  "./materials/adhd/adhd-start.md",
+  "./materials/adhd/adhd-shame.md",
+  "./materials/adhd/adhd-treatment-notes.md",
   "./materials/lectures/2026-12-12/index.html",
   "./materials/lectures/2026-12-12/notes.md",
   "./study/notes/2026-12-05-rivni-psykholohichnoi-dopomohy.md",
