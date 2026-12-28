@@ -108,6 +108,11 @@ function cardLead(d){if(editorialRecords[d.id])return editorialRecords[d.id].lea
 function noteCard(d,query){const m=clientRequests[d.id]||{kind:'Матеріал',requests:[d.title]},b=el('button','card');b.dataset.noteId=d.id;b.append(el('span','request-kind',m.kind),el('h3','',d.title));const phrase=matchingRequestPhrase(m,query);if(phrase)b.append(el('p','request-phrase','«'+phrase+'»'));b.append(el('p','request-purpose',cardLead(d)),el('span','foot','Читати повний матеріал'));b.onclick=()=>openNote(d);return b}
 function openLinkedNote(){const hash=decodeURIComponent(location.hash.slice(1));const id=hash==='lake'?'lake-and-litter':hash.replace(/^note=/,'');const d=docs.find(d=>d.id===id);if(d)openNote(d)}
 window.addEventListener('hashchange',openLinkedNote);
+document.querySelectorAll('[aria-labelledby="practice-heading"] a').forEach(link=>{
+ link.addEventListener('click',()=>{
+  if(location.hash===link.hash)openLinkedNote();
+ });
+});
 function render(){const q=search.value.trim();grid.replaceChildren();back.hidden=!active;heading.textContent=active||'Тематичні розділи';subtitle.textContent=active?'Кожна картка містить можливий запит і повний текст.':'Оберіть тему або введіть запит клієнта у пошук.';
  if(q||active){const matches=docs.filter(d=>!active||d.topic===active).map(d=>({d,score:q?requestSearchScore({...d,search:d.search+' '+(editorialRecords[d.id]?.search||'')+' '+(issue1Sources.get(d.id)?.search||'')},q,clientRequests[d.id]||{requests:[d.title]}):1})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score);matches.forEach(({d})=>grid.append(noteCard(d,q)));count.textContent=materialsCount(matches.length);if(q){heading.textContent=active?'Пошук у розділі: '+active:'Матеріали за вашим запитом';subtitle.textContent='Спочатку — збіги із запитами, далі — назви та повні тексти. Формулювання запитів є навігацією, а не обіцянкою результату.'}}
  else{topics.forEach(t=>grid.append(topicCard(t,docs.filter(d=>d.topic===t))));count.textContent=topics.length+' тем · '+materialsCount(docs.length)}
